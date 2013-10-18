@@ -1,4 +1,4 @@
-# Notes
+## Notes
 
 This section contains some notes about thing we found out after running some practical tests.
 
@@ -13,8 +13,9 @@ This section contains some notes about thing we found out after running some pra
   but audio and video will probably be a bit asynchronous.
 * Do not plug the USB sound card directly into the Raspberry Pi as you will pick up a lot of noise. A
   dedicated power supply (USB hub) will help a lot.
+* Try out different frame rates if you want to record a projection.
 
-# Recording commands
+## Recording commands
 
 Record from the camera module using raspivid, pipe the video into FFmpeg and directly mux it with audio
 from an ALSA source:
