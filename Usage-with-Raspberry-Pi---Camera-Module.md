@@ -26,6 +26,6 @@ from an ALSA source:
 Record from the camera module using raspivid and in parallel, record from an ALSA source using arecord. Mux
 both files together afterwards using FLAC for audio encoding:
 
-   raspivid -t 300000 -w 1280 -h 720 -b 2000000 -fps 30 -n -awb fluorescent -sa -10 -br 60 -co 50 -o v.h264 | \
-      arecord -D plug:default -f S16_LE -c 1 -r 16000 -d 300 a.wav; \
-      ffmpeg -y -i a.wav  -r 30 -i v.h264  -filter:a aresample=async=1 -c:a flac -c:v copy av.mkv
+    raspivid -t 300000 -w 1280 -h 720 -b 2000000 -fps 30 -n -awb fluorescent -sa -10 -br 60 -co 50 -o v.h264 | \
+       arecord -D plug:default -f S16_LE -c 1 -r 16000 -d 300 a.wav; \
+       ffmpeg -y -i a.wav  -r 30 -i v.h264  -filter:a aresample=async=1 -c:a flac -c:v copy av.mkv
