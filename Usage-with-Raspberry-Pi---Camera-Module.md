@@ -19,9 +19,9 @@ This section contains some notes about thing we found out after running some pra
 Record from the camera module using raspivid, pipe the video into FFmpeg and directly mux it with audio
 from an ALSA source:
 
-   raspivid -t 300000 -w 1280 -h 720 -b 2000000 -fps 30 -n -awb fluorescent -sa -10 -br 60 -co 50 -o - | \
-      ffmpeg -y -ac 2 -f alsa -ar 16000 -i plughw:1  -r 30 -i pipe:0  -filter:a aresample=async=1 \
-      -c:a flac -c:v copy -t 300 test.soundinterface.720p30.mkv
+    raspivid -t 300000 -w 1280 -h 720 -b 2000000 -fps 30 -n -awb fluorescent -sa -10 -br 60 -co 50 -o - | \
+       ffmpeg -y -ac 2 -f alsa -ar 16000 -i plughw:1  -r 30 -i pipe:0  -filter:a aresample=async=1 \
+       -c:a flac -c:v copy -t 300 test.soundinterface.720p30.mkv
 
 Record from the camera module using raspivid and in parallel, record from an ALSA source using arecord. Mux
 both files together afterwards using FLAC for audio encoding:
