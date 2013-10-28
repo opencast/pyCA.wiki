@@ -14,6 +14,7 @@ This section contains some notes about thing we found out after running some pra
 * Do not plug the USB sound card directly into the Raspberry Pi as you will pick up a lot of noise. A
   dedicated power supply (USB hub) will help a lot.
 * Try out different frame rates if you want to record a projection.
+* It seems that `raspivid -o xy.h264` stops working after it had written ~2GB. For my next try I will use `raspivid -o - > xy.h264`
 
 ## Recording commands
 
