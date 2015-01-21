@@ -74,7 +74,8 @@ Edit `/etc/proftpd/proftpd.conf` and set or change the following settings to jai
 Now create the authentication file and add a valid user. Make sure the user and group id is the same for this user and the user you use for pyCA recordings to avoid permission problems:
 
     cd /etc/proftpd/
-    sudo ftpasswd --passwd --name pi --uid 1000 --gid 1000 --home /home/pi/pyCA/recordings --shell /bin/false
+    sudo ftpasswd --passwd --name pi --uid 1000 --gid 1000 \
+      --home /home/pi/pyCA/recordings --shell /bin/false
 
 Finally start up ProFTPd and make sure it's automatically started on reboot:
 
