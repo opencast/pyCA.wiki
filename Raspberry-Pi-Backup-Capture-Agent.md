@@ -56,6 +56,24 @@ Finally start pulseaudio
 PyCA
 ----
 
+    TODO: How to install pyCA
+
+Let's say you want to have a backup for a capture agent called `agent-42-e05`- Edit `pyca.conf` and set
+
+    [agent]
+    name             = 'agent-42-e05'
+    backup_mode      = True
+    [capture]
+    command          = '/home/pi/rec.sh {{time}} {{dir}} {{name}}'
+    [server]
+    url              = 'http://your.matterhorn:8080'
+    username         = 'USER'
+    password         = 'PASSWD'
+
+This will make pyCA start recording everytime `agent-42-e05` should record something but will leave everything on the local storage. As capture command we specified `/home/pi/rec.sh`. This will let us specify complex custom capture commands which would be hard to specify in one command. The script will get the recording duration, directory and name passed.
+
+    TODO: Describe rec.sh
+
 ProFTPd
 -------
 
