@@ -58,3 +58,25 @@ PyCA
 
 ProFTPd
 -------
+
+First install ProFTPd. Asked for the installation type, choose `standalone`
+
+    sudo apt-get install proftpd-basic
+
+Edit `/etc/proftpd/proftpd.conf` and set or change the following settings to jail users to their home folder and use a simple file based authentication:
+
+    DefaultRoot
+    RequireValidShell    off
+    AuthOrder         mod_auth_file.c  mod_auth_unix.c
+    AuthUserFile         /etc/proftpd/ftpd.passwd
+    AuthPAM           off
+
+Now create the authentication file and add a valid user. Make sure the user and group id is the same for this user and the user you use for pyCA recordings to avoid permission problems:
+
+    cd /etc/proftpd/
+    sudo ftpasswd --passwd --name pi --uid 1000 --gid 1000 --home /home/pi/pyCA/recordings --shell /bin/false
+
+Finally start up ProFTPd and make sure it's automatically started on reboot:
+
+    sudo update-rc.d proftpd enable
+    sudo service proftpd start
