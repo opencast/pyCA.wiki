@@ -37,7 +37,6 @@ PulseAudio
 When it comes to audio recording on the Raspberry Pi, the best results we got using pulseaudio for recording. Usually, pulseaudio would be dynamically started for each user separately, but since we have one recording process only, we will run pulseaudio in system mode.
 
 Install PulseAudio on Raspbian:
-
     sudo apt-get install pulseaudio
 
 Now make sure to run PulseAudio in system mode by editting `/etc/default/pulseaudio` and setting
