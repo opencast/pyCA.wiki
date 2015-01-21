@@ -34,7 +34,25 @@ This guide is based on Raspbian. Make sure you have installed and configured Ras
 PulseAudio
 ----------
 
+When it comes to audio recording on the Raspberry Pi, the best results we got using pulseaudio for recording. Usually, pulseaudio would be dynamically started for each user separately, but since we have one recording process only, we will run pulseaudio in system mode.
 
+Install PulseAudio on Raspbian:
+
+    sudo apt-get install pulseaudio
+
+Now make sure to run PulseAudio in system mode by editting `/etc/default/pulseaudio` and setting
+
+    PULSEAUDIO_SYSTEM_START=1
+
+Then edit `/etc/pulse/system.pa` and set
+
+    #load-module module-suspend-on-idle     <-   Comment this out
+    load-module module-native-protocol-unix auth-anonymous=1
+
+Finally start pulseaudio
+
+    sudo service pulseaudio start
+    sudo update-rc.d pulseaudio enable
 
 PyCA
 ----
