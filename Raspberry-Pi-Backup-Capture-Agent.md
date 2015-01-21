@@ -24,3 +24,20 @@ Hardware we used:
  - [Samson UB1](http://www.samsontech.com/samson/products/microphones/usb-microphones/ub1/)
  - [USB Audio Interface](http://www.dx.com/p/external-5-1-channel-usb-2-0-sound-card-optical-audio-adapter-black-41289)
  - USB Hub with external power supply
+
+
+Set-Up
+======
+
+This guide is based on Raspbian. Make sure you have installed and configured Raspbian properly and updated it to the latest state using `apt-get update` and `apt-get upgrade`. If you are going to use the camera module, please also make sure to activate it using `raspi-config`.
+
+PulseAudio
+----------
+
+
+
+PyCA
+----
+
+ProFTPd
+-------
