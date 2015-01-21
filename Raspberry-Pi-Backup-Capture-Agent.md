@@ -79,4 +79,4 @@ Now create the authentication file and add a valid user. Make sure the user and 
 Finally start up ProFTPd and make sure it's automatically started on reboot:
 
     sudo update-rc.d proftpd enable
-    sudo service proftpd start
+    sudo service proftpd restart
