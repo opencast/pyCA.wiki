@@ -99,3 +99,17 @@ Finally start up ProFTPd and make sure it's automatically started on reboot:
 
     sudo update-rc.d proftpd enable
     sudo service proftpd restart
+
+
+Automatic Data Retrival and Storage
+-----------------------------------
+
+Since the Raspberry Pis primary storage is an SD card we can only store a couple of recordings before the storage is full. One way to solve this problem would be to automatically delete old recordings to have something like a ring buffer. Another way would be to have the CA itself push the recordings to a central storage, e.g. by mounting an NFS share. A third way, and thats what we will be doing, is to have the central storage server retrieve all recordings over night which can be easily doneusing our previously set-up FTP server.
+
+Install ncftp:
+
+    sudo yum install ncftp
+
+Now start ncftp, log into the capture agent (use the `open` command) and finally save the connection (including the password) as bookmark under a descriptive name like `pyca-backup`.
+
+    TODO: ... 
