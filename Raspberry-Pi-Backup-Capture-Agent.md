@@ -113,3 +113,17 @@ Install ncftp:
 Now start ncftp, log into the capture agent (use the `open` command) and finally save the connection (including the password) as bookmark under a descriptive name like `pyca-backup`.
 
     TODO: ... 
+
+Alternative way Copy Recordings to Central Storage (Rsync)
+----------------------------------------------------------
+Copy Files with Rsync over ssh 
+open a Console on the Server with connected Storage.
+copy ssh key with:
+ssh-copyid user@backupcaptureagent.name
+
+write a small sh script
+---
+#!/bin/sh
+rsync --remove-source-files --recursive user@backupcaptureagent.name:/home/pi/pyCA/recordings/* /data/backup-capture-agents/backup/ --log-file=/tmp/rsync.log
+---
+put the sh-script in crontab
